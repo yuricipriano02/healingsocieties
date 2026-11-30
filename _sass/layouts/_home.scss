@@ -145,10 +145,18 @@
 }
 
 .research-intro-secondary {
+  margin-left: var(--space-3);
+  padding: 0.55rem 0.25rem;
   color: var(--text-primary);
+
   &:hover { color: var(--accent); }
+
+  @media (max-width: 420px) {
+    margin-left: 0;
+  }
 }
 
+// Animated line-art illustration on the right of the banner.
 .research-intro-mark {
   position: relative;
   display: flex;
@@ -163,8 +171,18 @@
     border: 1px solid var(--accent);
     border-radius: 50%;
   }
-  &::before { width: 132px; height: 132px; opacity: 0.24; }
-  &::after { width: 82px; height: 82px; opacity: 0.48; }
+  &::before {
+    width: 132px;
+    height: 132px;
+    opacity: 0.24;
+    animation: intro-orbit 22s linear infinite;
+  }
+  &::after {
+    width: 82px;
+    height: 82px;
+    opacity: 0.48;
+    animation: intro-orbit 15s linear infinite reverse;
+  }
 
   @media (max-width: 640px) { display: none; }
 }
@@ -177,6 +195,8 @@
   background: var(--accent);
   opacity: 0.5;
   transform: rotate(-42deg);
+  transform-origin: center;
+  animation: intro-line 7s ease-in-out infinite alternate;
 }
 
 .research-intro-mark-label {
@@ -192,6 +212,24 @@
   line-height: 1.5;
   text-align: center;
   text-transform: uppercase;
+}
+
+@keyframes intro-orbit {
+  from { transform: rotate(0deg) scale(1); }
+  to { transform: rotate(360deg) scale(1.035); }
+}
+
+@keyframes intro-line {
+  from { transform: rotate(-48deg); opacity: 0.28; }
+  to { transform: rotate(-36deg); opacity: 0.65; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .research-intro-mark::before,
+  .research-intro-mark::after,
+  .research-intro-mark-line {
+    animation: none;
+  }
 }
 
 // Banner image — editorial frame with caption
