@@ -57,26 +57,23 @@
   max-width: none;
 }
 
-// Research introduction — spacious, editorial banner inspired by the
-// Mathis Group / EPFL homepage opening statement.
+// Research introduction — open editorial layout, without a boxed card.
 .research-intro {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 150px;
   align-items: center;
   gap: var(--space-8);
-  overflow: hidden;
-  margin: var(--space-8) 0 var(--space-8);
-  padding: clamp(1.5rem, 4vw, 3rem);
-  border: 1px solid var(--border-color);
-  border-top: 3px solid var(--accent);
-  border-radius: var(--radius-lg);
-  background: var(--bg-secondary);
+  margin: var(--space-10) 0 var(--space-8);
+  padding: var(--space-8) 0;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  background: transparent;
 
   @media (max-width: 640px) {
     grid-template-columns: 1fr;
     gap: var(--space-5);
-    padding: 1.5rem;
+    padding: var(--space-6) 0;
   }
 }
 
@@ -105,9 +102,7 @@
   letter-spacing: -0.045em;
   line-height: 1.08;
 
-  &::after {
-    display: none;
-  }
+  &::after { display: none; }
 }
 
 .research-intro-description {
@@ -136,9 +131,7 @@
     transition: color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
   }
 
-  a:hover {
-    transform: translateY(-1px);
-  }
+  a:hover { transform: translateY(-1px); }
 }
 
 .research-intro-primary {
@@ -148,19 +141,12 @@
   background: var(--accent);
   color: var(--on-accent);
 
-  &:hover {
-    background: var(--accent);
-    color: var(--on-accent);
-    filter: brightness(0.94);
-  }
+  &:hover { background: var(--accent); color: var(--on-accent); filter: brightness(0.94); }
 }
 
 .research-intro-secondary {
   color: var(--text-primary);
-
-  &:hover {
-    color: var(--accent);
-  }
+  &:hover { color: var(--accent); }
 }
 
 .research-intro-mark {
@@ -170,30 +156,17 @@
   align-items: center;
   justify-content: center;
 
-  &::before,
-  &::after {
+  &::before, &::after {
     position: absolute;
     display: block;
     content: "";
     border: 1px solid var(--accent);
     border-radius: 50%;
   }
+  &::before { width: 132px; height: 132px; opacity: 0.24; }
+  &::after { width: 82px; height: 82px; opacity: 0.48; }
 
-  &::before {
-    width: 132px;
-    height: 132px;
-    opacity: 0.24;
-  }
-
-  &::after {
-    width: 82px;
-    height: 82px;
-    opacity: 0.48;
-  }
-
-  @media (max-width: 640px) {
-    display: none;
-  }
+  @media (max-width: 640px) { display: none; }
 }
 
 .research-intro-mark-line {
@@ -210,7 +183,7 @@
   position: relative;
   z-index: 2;
   padding: 0.55rem 0.7rem;
-  background: var(--bg-secondary);
+  background: var(--bg-primary);
   color: var(--accent);
   font-family: 'DM Sans', sans-serif;
   font-size: 0.625rem;
