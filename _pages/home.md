@@ -30,7 +30,7 @@ permalink: /
 <a href="{{ '/projects' | relative_url }}" class="chip">Social Identity</a>
 </div>
 
-<section class="research-intro" aria-labelledby="research-intro-title">
+<div class="research-intro" markdown="0" aria-labelledby="research-intro-title">
   <div class="research-intro-copy">
     <p class="research-intro-eyebrow">Our research · Social change</p>
     <h2 id="research-intro-title">We study how societies can move beyond conflict.</h2>
@@ -44,7 +44,7 @@ permalink: /
     <span class="research-intro-mark-line"></span>
     <span class="research-intro-mark-label">Understanding relations.<br>Enabling change.</span>
   </div>
-</section>
+</div>
 
 <!-- Callout box: callout-success, callout-warning, or callout-info -->
 <div class="callout callout-info" markdown="0" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
