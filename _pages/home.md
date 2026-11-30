@@ -30,7 +30,21 @@ permalink: /
 <a href="{{ '/projects' | relative_url }}" class="chip">Social Identity</a>
 </div>
 
-Our research aims to understand the psychological processes and mechanisms of improving intergroup relations in societies affected or threatened by conflict. Using experimental methods across different social contexts, we study attitudes and emotions in order to develop effective intergroup interventions that promote positive social change.
+<section class="research-intro" aria-labelledby="research-intro-title">
+  <div class="research-intro-copy">
+    <p class="research-intro-eyebrow">Our research · Social change</p>
+    <h2 id="research-intro-title">We study how societies can move beyond conflict.</h2>
+    <p class="research-intro-description">Our research aims to understand the psychological processes and mechanisms that improve intergroup relations in societies affected or threatened by conflict. Using experimental methods across different social contexts, we study attitudes and emotions to develop effective intergroup interventions that promote positive social change.</p>
+    <div class="research-intro-actions">
+      <a class="research-intro-primary" href="{{ '/projects' | relative_url }}">Explore our research <span aria-hidden="true">→</span></a>
+      <a class="research-intro-secondary" href="{{ '/team' | relative_url }}">Meet the team <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <div class="research-intro-mark" aria-hidden="true">
+    <span class="research-intro-mark-line"></span>
+    <span class="research-intro-mark-label">Understanding relations.<br>Enabling change.</span>
+  </div>
+</section>
 
 <!-- Callout box: callout-success, callout-warning, or callout-info -->
 <div class="callout callout-info" markdown="0" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
