@@ -1037,3 +1037,10 @@ td, th { border-color: var(--border-color) !important; }
   .student-spotlight-card .spotlight-card-top { align-items: flex-start !important; }
   .student-spotlight-card .spotlight-winning-details { gap: .5rem 1rem !important; }
 }
+
+
+/* Give the Student of the Day banner more breathing room below the team sections. */
+.student-spotlight-card { margin-top: 4rem !important; }
+@media (max-width: 560px) {
+  .student-spotlight-card { margin-top: 3rem !important; }
+}
