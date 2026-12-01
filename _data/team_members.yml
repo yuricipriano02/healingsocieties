@@ -1,9 +1,10 @@
 # See README.md (Data Files) for the fields used in this file.
 # Current students and postdocs.
-# Each entry needs: name, photo, info
+# Each entry needs: name, photo, info, slug
 # Optional: email, website, scholar, github
 # Photos go in images/ or images/team/
 - name: Zaur Afandiyev
+  slug: zaur-afandiyev
   photo: zaur.jpg
   info: PhD Student, Psychology
   email: zaur.afandiyev@su.se
@@ -11,6 +12,7 @@
   scholar: https://scholar.google.com/citations?user=XMyv-F0AAAAJ&hl=ru
 
 - name: Erik Bojerud
+  slug: erik-bojerud
   photo: erik.jpg
   info: PhD Student, Psychology
   email: erik.bojerud@su.se
@@ -18,6 +20,7 @@
   scholar: https://scholar.google.com/citations?user=q0_2860AAAAJ&hl=sv
 
 - name: Liora Morhayim Duenyas
+  slug: liora-morhayim-duenyas
   photo: liora.jpg
   info: Postdoctor, Psychology
   email: liora.morhayim@su.se
