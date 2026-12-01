@@ -1,0 +1,24 @@
+{% assign profile = include.profile %}
+<article class="person-profile section-card">
+  <div class="person-profile-header">
+    {% if profile.photo %}
+    <img class="person-profile-photo" src="{{ profile.photo | prepend: '/images/' | relative_url }}" alt="{{ profile.name }}">
+    {% endif %}
+    <div>
+      <p class="person-profile-kicker">Healing Societies</p>
+      <h1>{{ profile.name }}</h1>
+      <p class="person-profile-role">{{ profile.role }}</p>
+      <p>{{ site.institution }}</p>
+    </div>
+  </div>
+  {% if profile.bio %}
+  <div class="person-profile-bio">{{ profile.bio | markdownify }}</div>
+  {% endif %}
+  <div class="person-profile-links">
+    {% if profile.email %}<a href="mailto:{{ profile.email }}">Email</a>{% endif %}
+    {% if profile.website %}<a href="{{ profile.website }}" target="_blank" rel="noopener">Institutional profile ↗</a>{% endif %}
+    {% if profile.scholar %}<a href="{{ profile.scholar }}" target="_blank" rel="noopener">Google Scholar ↗</a>{% endif %}
+    {% if profile.github %}<a href="{{ profile.github }}" target="_blank" rel="noopener">GitHub ↗</a>{% endif %}
+  </div>
+  <p><a href="{{ '/team/' | relative_url }}">← Back to the team</a></p>
+</article>
