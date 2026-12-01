@@ -914,3 +914,126 @@ td, th { border-color: var(--border-color) !important; }
   .spotlight-winning-details>div { padding:.5rem .4rem; }
   .spotlight-winning-details strong { font-size:.66rem; }
 }
+
+/* Final compact, single-frame Student of the Day treatment. */
+.student-spotlight-card {
+  display: block !important;
+  width: min(100%, 760px) !important;
+  margin: 2.5rem auto 1rem !important;
+  padding: 1rem 1.2rem !important;
+  box-sizing: border-box !important;
+  border: 1px solid var(--border-color) !important;
+  border-top: 3px solid #b3262e !important;
+  border-radius: 8px !important;
+  background: var(--bg-card) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+.student-spotlight-card .spotlight-card-top {
+  display: flex !important;
+  align-items: baseline !important;
+  justify-content: space-between !important;
+  gap: .75rem !important;
+  margin: 0 !important;
+  padding: 0 0 .65rem !important;
+  border: 0 !important;
+}
+.student-spotlight-card .spotlight-kicker {
+  color: #b3262e !important;
+  font-size: .7rem !important;
+  font-weight: 800 !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase !important;
+}
+.student-spotlight-card .spotlight-date {
+  color: var(--text-muted) !important;
+  font-size: .72rem !important;
+}
+.student-spotlight-card .spotlight-card-main {
+  display: flex !important;
+  align-items: center !important;
+  gap: .75rem !important;
+  margin: 0 !important;
+  padding: .65rem 0 !important;
+  border: 0 !important;
+}
+.student-spotlight-card img.spotlight-winner-photo {
+  display: block !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  max-width: 36px !important;
+  flex: 0 0 36px !important;
+  margin: 0 !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+}
+.student-spotlight-card .spotlight-winner-copy {
+  min-width: 0 !important;
+}
+.student-spotlight-card .spotlight-winner-label {
+  display: block !important;
+  margin: 0 0 .15rem !important;
+  color: var(--text-muted) !important;
+  font-size: .62rem !important;
+  font-weight: 700 !important;
+  letter-spacing: .07em !important;
+  text-transform: uppercase !important;
+}
+.student-spotlight-card .spotlight-winner-copy h2 {
+  margin: 0 0 .15rem !important;
+  font-size: 1.12rem !important;
+  line-height: 1.25 !important;
+}
+.student-spotlight-card .spotlight-winner-copy h2 a {
+  color: var(--text-primary) !important;
+  text-decoration: none !important;
+}
+.student-spotlight-card .spotlight-winner-copy h2 a:hover {
+  color: #b3262e !important;
+}
+.student-spotlight-card .spotlight-winner-copy p {
+  margin: 0 !important;
+  color: var(--text-secondary) !important;
+  font-size: .82rem !important;
+  line-height: 1.45 !important;
+}
+.student-spotlight-card .spotlight-winning-details {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: .35rem 1.5rem !important;
+  margin: .25rem 0 0 !important;
+  padding: .65rem 0 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--border-color) !important;
+}
+.student-spotlight-card .spotlight-winning-details > div {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: .1rem !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+.student-spotlight-card .spotlight-winning-details span {
+  color: var(--text-muted) !important;
+  font-size: .58rem !important;
+  font-weight: 750 !important;
+  letter-spacing: .07em !important;
+  text-transform: uppercase !important;
+}
+.student-spotlight-card .spotlight-winning-details strong {
+  color: var(--text-primary) !important;
+  font-size: .74rem !important;
+  font-weight: 700 !important;
+}
+.student-spotlight-card .spotlight-card-footnote {
+  margin: .6rem 0 0 !important;
+  color: var(--text-muted) !important;
+  font-size: .68rem !important;
+  line-height: 1.4 !important;
+}
+@media (max-width: 560px) {
+  .student-spotlight-card { margin: 2rem 0 1rem !important; padding: .85rem !important; }
+  .student-spotlight-card .spotlight-card-top { align-items: flex-start !important; }
+  .student-spotlight-card .spotlight-winning-details { gap: .5rem 1rem !important; }
+}
