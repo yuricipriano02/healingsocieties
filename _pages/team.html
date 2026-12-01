@@ -89,24 +89,23 @@ permalink: /team/
   {% if forloop.index0 == featured_index %}
 <section class="student-spotlight-card" aria-label="Student of the day">
   <div class="spotlight-card-top">
-    <span class="spotlight-kicker"><span aria-hidden="true">★</span> Student of the day</span>
+    <span class="spotlight-kicker">★ Student of the day</span>
     <span class="spotlight-date">{{ site.time | date: "%A, %-d %B" }}</span>
   </div>
   <div class="spotlight-card-main">
     {% if student.photo %}<img class="spotlight-winner-photo" src="{{ student.photo | prepend: '/images/' | relative_url }}" alt="{{ student.name }}" loading="lazy">{% endif %}
     <div class="spotlight-winner-copy">
-      <span class="spotlight-winner-label">Today's standout</span>
+      <span class="spotlight-winner-label">Today's featured student</span>
       <h2>{% if student.website %}<a href="{{ student.website }}" target="_blank" rel="noopener">{{ student.name }} <span aria-hidden="true">↗</span></a>{% else %}{{ student.name }}{% endif %}</h2>
       <p>{{ student.info }}</p>
     </div>
-    <div class="spotlight-trophy" aria-hidden="true">★</div>
   </div>
   <div class="spotlight-winning-details">
-    <div><span>Category</span><strong>Psychology</strong></div>
-    <div><span>Today's prize</span><strong>Bragging rights</strong></div>
+    <div><span>Recognition</span><strong>Student of the day</strong></div>
+    <div><span>Prize</span><strong>Bragging rights</strong></div>
     <div><span>Team spirit</span><strong>100%</strong></div>
   </div>
-  <p class="spotlight-card-footnote">A little appreciation for the people moving our research forward.</p>
+  <p class="spotlight-card-footnote">Celebrating the people behind our research.</p>
 </section>
   {% endif %}
 {% endfor %}
