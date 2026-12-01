@@ -1257,3 +1257,42 @@ td, th { border-color: var(--border-color) !important; }
   .person-art-ring,.person-art-lines path,.person-art-lines ellipse,.person-art-lines circle,.person-panel-pulse,.person-graphic-portrait { animation:none!important; }
   .person-graphic-cta,.person-link-tile { transition:none!important; }
 }
+
+
+/* Compact banner proportions for the three team member profiles. */
+.person-graphic-compact .person-graphic-hero h1 {
+  max-width:620px;
+  font-size:clamp(2.8rem,5.5vw,5.1rem);
+  letter-spacing:-.075em;
+}
+.person-graphic-compact .person-graphic-portrait {
+  width:clamp(175px,20vw,245px);
+  height:clamp(225px,26vw,300px);
+}
+.person-graphic-compact .person-graphic-initial {
+  font-size:7rem;
+}
+@media(max-width:850px) {
+  .person-graphic-compact .person-graphic-hero h1 {
+    font-size:clamp(2.6rem,6.2vw,4.2rem);
+  }
+  .person-graphic-compact .person-graphic-portrait {
+    width:190px;
+    height:245px;
+  }
+}
+@media(max-width:600px) {
+  .person-graphic-compact .person-graphic-hero h1 {
+    max-width:100%;
+    font-size:clamp(2.5rem,10vw,3.8rem);
+    line-height:.98;
+    overflow-wrap:normal;
+  }
+  .person-graphic-compact .person-graphic-portrait {
+    width:175px;
+    height:220px;
+  }
+  .person-graphic-compact .person-graphic-initial {
+    font-size:5.5rem;
+  }
+}
