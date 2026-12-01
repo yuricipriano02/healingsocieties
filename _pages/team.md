@@ -6,6 +6,23 @@ permalink: /team/
 
 # PI
 
+<div class="student-spotlight" aria-label="Student of the day">
+  <div class="student-spotlight-label"><span class="spotlight-spark" aria-hidden="true">✳</span> Student of the day</div>
+  {% assign student_members = site.data.team_members | where_exp: "member", "member.info contains 'Student'" %}
+  {% assign day_of_year = site.time | date: "%j" | plus: 0 %}
+  {% assign featured_index = day_of_year | modulo: student_members.size %}
+  {% for student in student_members %}
+    {% if forloop.index0 == featured_index %}
+  <a class="student-spotlight-person" href="{{ student.website | default: '#members' }}" {% if student.website %}target="_blank" rel="noopener"{% endif %}>
+    {% if student.photo %}<img src="{{ student.photo | prepend: '/images/' | relative_url }}" alt="" loading="lazy">{% endif %}
+    <span class="student-spotlight-copy"><strong>{{ student.name }}</strong><span>{{ student.info }}</span></span>
+    <span class="student-spotlight-arrow" aria-hidden="true">↗</span>
+  </a>
+    {% endif %}
+  {% endfor %}
+  <span class="student-spotlight-note">A daily spotlight on the people behind our research.</span>
+</div>
+
 <div class="section-card" style="position: relative;">
 <div class="pi-card">
 <img src="{{ site.photo | prepend: '/images/' | relative_url }}" class="pi-photo" alt="{{ site.card_name }}" width="160" height="160">
