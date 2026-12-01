@@ -44,7 +44,6 @@ permalink: /team/
 {% if member.bio %}<p class="team-bio" style="font-size: 0.9rem; margin-top: 0.5rem;">{{ member.bio }}</p>{% endif %}
 <div class="team-links" style="position: relative; z-index: 2;">
 {% if member.email %}<a href="mailto:{{ member.email }}" class="icon-link" title="Email" aria-label="Email">{% include icon.html name="envelope" %}</a>{% endif %}
-{% if member.website %}<a href="{{ member.website }}" target="_blank" rel="noopener" class="icon-link" title="Institutional profile" aria-label="Institutional profile">{% include icon.html name="house" %}</a>{% endif %}
 {% if member.scholar %}<a href="{{ member.scholar }}" target="_blank" rel="noopener" class="icon-link" title="Google Scholar" aria-label="Google Scholar">{% include icon.html name="google-scholar" %}</a>{% endif %}
 {% if member.github %}<a href="{{ member.github }}" target="_blank" rel="noopener" class="icon-link" title="GitHub" aria-label="GitHub">{% include icon.html name="github" %}</a>{% endif %}
 </div>
