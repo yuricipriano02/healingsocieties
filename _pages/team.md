@@ -6,23 +6,6 @@ permalink: /team/
 
 # PI
 
-<div class="student-spotlight" aria-label="Student of the day">
-  <div class="student-spotlight-label"><span class="spotlight-spark" aria-hidden="true">✳</span> Student of the day</div>
-  {% assign student_members = site.data.team_members | where_exp: "member", "member.info contains 'Student'" %}
-  {% assign day_of_year = site.time | date: "%j" | plus: 0 %}
-  {% assign featured_index = day_of_year | modulo: student_members.size %}
-  {% for student in student_members %}
-    {% if forloop.index0 == featured_index %}
-  <a class="student-spotlight-person" href="{{ student.website | default: '#members' }}" {% if student.website %}target="_blank" rel="noopener"{% endif %}>
-    {% if student.photo %}<img src="{{ student.photo | prepend: '/images/' | relative_url }}" alt="" loading="lazy">{% endif %}
-    <span class="student-spotlight-copy"><strong>{{ student.name }}</strong><span>{{ student.info }}</span></span>
-    <span class="student-spotlight-arrow" aria-hidden="true">↗</span>
-  </a>
-    {% endif %}
-  {% endfor %}
-  <span class="student-spotlight-note">A daily spotlight on the people behind our research.</span>
-</div>
-
 <div class="section-card" style="position: relative;">
 <div class="pi-card">
 <img src="{{ site.photo | prepend: '/images/' | relative_url }}" class="pi-photo" alt="{{ site.card_name }}" width="160" height="160">
@@ -95,4 +78,36 @@ permalink: /team/
 </tbody>
 </table>
 </div>
+{% endif %}
+
+
+{% assign student_members = site.data.team_members | where_exp: "member", "member.info contains 'Student'" %}
+{% if student_members.size > 0 %}
+{% assign day_of_year = site.time | date: "%j" | plus: 0 %}
+{% assign featured_index = day_of_year | modulo: student_members.size %}
+{% for student in student_members %}
+  {% if forloop.index0 == featured_index %}
+<section class="student-spotlight-card" aria-label="Student of the day">
+  <div class="spotlight-card-top">
+    <span class="spotlight-kicker"><span aria-hidden="true">★</span> Student of the day</span>
+    <span class="spotlight-date">{{ site.time | date: "%A, %-d %B" }}</span>
+  </div>
+  <div class="spotlight-card-main">
+    {% if student.photo %}<img class="spotlight-winner-photo" src="{{ student.photo | prepend: '/images/' | relative_url }}" alt="{{ student.name }}" loading="lazy">{% endif %}
+    <div class="spotlight-winner-copy">
+      <span class="spotlight-winner-label">Today's standout</span>
+      <h2>{% if student.website %}<a href="{{ student.website }}" target="_blank" rel="noopener">{{ student.name }} <span aria-hidden="true">↗</span></a>{% else %}{{ student.name }}{% endif %}</h2>
+      <p>{{ student.info }}</p>
+    </div>
+    <div class="spotlight-trophy" aria-hidden="true">★</div>
+  </div>
+  <div class="spotlight-winning-details">
+    <div><span>Category</span><strong>Psychology</strong></div>
+    <div><span>Today's prize</span><strong>Bragging rights</strong></div>
+    <div><span>Team spirit</span><strong>100%</strong></div>
+  </div>
+  <p class="spotlight-card-footnote">A little appreciation for the people moving our research forward.</p>
+</section>
+  {% endif %}
+{% endfor %}
 {% endif %}
