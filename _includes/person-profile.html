@@ -1,59 +1,67 @@
-<main class="person-page">
-  <section class="person-hero">
-    <div class="person-hero-copy">
-      <p class="person-eyebrow"><span></span> Healing Societies · People</p>
-      <p class="person-overline">Meet the researcher</p>
-      <h1>{{ include.name }}</h1>
-      <p class="person-role">{{ include.role }}</p>
-      <p class="person-affiliation">{{ site.institution }}</p>
-      <div class="person-hero-rule"><span></span></div>
-      <p class="person-intro">Exploring the questions, relationships and ideas that help us understand how societies heal and change.</p>
+<main class="person-page person-graphic-page">
+  <section class="person-graphic-hero" aria-labelledby="person-title">
+    <div class="person-graphic-copy">
+      <p class="person-graphic-kicker"><span></span> Healing Societies <i>/</i> People</p>
+      <p class="person-graphic-index">Researcher profile <b>01 — HS</b></p>
+      <h1 id="person-title">{{ include.name }}</h1>
+      <p class="person-graphic-role">{{ include.role }}</p>
+      <p class="person-graphic-affiliation">{{ site.institution }}</p>
+      <div class="person-graphic-rule"><span></span><i></i><span></span></div>
+      <p class="person-graphic-intro">The people behind the research. Exploring how societies heal, rebuild trust and create lasting change.</p>
+      <a class="person-graphic-cta" href="{{ '/team/' | relative_url }}">Meet the whole team <b aria-hidden="true">↗</b></a>
     </div>
-    <div class="person-hero-visual">
-      <div class="person-orbit person-orbit-one"></div>
-      <div class="person-orbit person-orbit-two"></div>
-      <div class="person-orbit person-orbit-three"></div>
-      <span class="person-orbit-dot"></span>
-      {% if include.photo %}<img class="person-portrait" src="{{ include.photo | prepend: '/images/' | relative_url }}" alt="{{ include.name }}">{% else %}<div class="person-portrait person-portrait-placeholder">{{ include.name | slice: 0 }}</div>{% endif %}
-      <span class="person-visual-caption">People behind the research</span>
+    <div class="person-graphic-art" aria-label="Portrait of {{ include.name }}">
+      <div class="person-art-grid"></div>
+      <div class="person-art-ring ring-a"></div><div class="person-art-ring ring-b"></div><div class="person-art-ring ring-c"></div>
+      <svg class="person-art-lines" viewBox="0 0 600 560" fill="none" aria-hidden="true">
+        <path d="M-30 390C100 65 330 35 640 220"/><path d="M-30 465C155 170 410 135 650 325"/><path d="M30 560C210 300 425 265 630 445"/>
+        <ellipse cx="310" cy="285" rx="245" ry="115" transform="rotate(-32 310 285)"/>
+        <circle cx="130" cy="160" r="7"/><circle cx="495" cy="340" r="6"/><circle cx="365" cy="80" r="5"/>
+      </svg>
+      {% if include.photo %}<img class="person-graphic-portrait" src="{{ include.photo | prepend: '/images/' | relative_url }}" alt="{{ include.name }}">{% else %}<div class="person-graphic-portrait person-graphic-initial">{{ include.name | slice: 0 }}</div>{% endif %}
+      <span class="person-art-stamp"><b>HS</b><i></i> PEOPLE / RESEARCH</span>
+      <span class="person-art-caption">Stockholm University</span>
     </div>
-    <div class="person-hero-index"><span>HS</span><span>01 / PEOPLE</span></div>
+    <span class="person-hero-bottomline">HEALING SOCIETIES <i></i> RESEARCH · RELATIONSHIPS · RECONCILIATION</span>
   </section>
 
-  <section class="person-content">
-    <div class="person-content-heading">
-      <p class="person-section-label">01 — Profile</p>
-      <h2>Research is a <em>human</em> endeavour.</h2>
+  <section class="person-graphic-facts" aria-label="Profile details">
+    <div><span>Position</span><strong>{{ include.role }}</strong></div>
+    <div><span>Affiliation</span><strong>{{ site.institution }}</strong></div>
+    <div><span>Research group</span><strong>Healing Societies</strong></div>
+  </section>
+
+  <section class="person-graphic-profile">
+    <div class="person-profile-heading">
+      <p class="person-graphic-section-label"><i></i> 01 / Profile</p>
+      <h2>Research is a<br><em>human endeavour.</em></h2>
+      <span class="person-profile-mark">01</span>
     </div>
-    <div class="person-content-body">
+    <div class="person-profile-panel">
+      <div class="person-panel-top"><span>ABOUT THE RESEARCHER</span><span>HS — {{ include.name | slice: 0, 1 | upcase }}</span></div>
       {% if include.bio %}
-        <div class="person-bio">{{ include.bio | markdownify }}</div>
+        <div class="person-graphic-bio">{{ include.bio | markdownify }}</div>
       {% else %}
-        <p class="person-bio-lead">Part of the Healing Societies research group at Stockholm University.</p>
-        <p class="person-bio-note">This profile is a space to learn more about {{ include.name }}’s work, interests and contributions to the group. More about this researcher will be added here.</p>
+        <p class="person-graphic-bio-lead">{{ include.name }} is part of the Healing Societies research group at {{ site.institution }}.</p>
+        <p class="person-graphic-bio-note">Working within a research community focused on conflict, reconciliation and the conditions that help societies move forward.</p>
       {% endif %}
-      <div class="person-detail-list">
-        <div><span>Role</span><strong>{{ include.role }}</strong></div>
-        <div><span>Institution</span><strong>{{ site.institution }}</strong></div>
-      </div>
+      <div class="person-panel-bottom"><span>PEOPLE MAKE THE RESEARCH</span><span class="person-panel-pulse"></span></div>
     </div>
   </section>
 
-  <section class="person-connect">
-    <div>
-      <p class="person-section-label">02 — Connect</p>
-      <h2>Continue the <em>conversation.</em></h2>
-      <p>Find publications, learn more about the work, or get in touch.</p>
+  <section class="person-graphic-connect">
+    <div class="person-connect-heading">
+      <p class="person-graphic-section-label"><i></i> 02 / Connect</p>
+      <h2>Keep the<br><em>conversation</em><br>going.</h2>
+      <p>Explore the work and connect with {{ include.name }}.</p>
     </div>
-    <div class="person-connect-links">
-      {% if include.email %}<a href="mailto:{{ include.email }}"><span>Email</span><b>↗</b></a>{% endif %}
-      {% if include.website %}<a href="{{ include.website }}" target="_blank" rel="noopener"><span>Institutional profile</span><b>↗</b></a>{% endif %}
-      {% if include.scholar %}<a href="{{ include.scholar }}" target="_blank" rel="noopener"><span>Google Scholar</span><b>↗</b></a>{% endif %}
-      {% if include.github %}<a href="{{ include.github }}" target="_blank" rel="noopener"><span>GitHub</span><b>↗</b></a>{% endif %}
+    <div class="person-link-grid">
+      {% if include.email %}<a class="person-link-tile" href="mailto:{{ include.email }}"><span class="person-link-number">01</span><span class="person-link-name">Email</span><b>↗</b></a>{% endif %}
+      {% if include.website %}<a class="person-link-tile" href="{{ include.website }}" target="_blank" rel="noopener"><span class="person-link-number">02</span><span class="person-link-name">Institutional profile</span><b>↗</b></a>{% endif %}
+      {% if include.scholar %}<a class="person-link-tile" href="{{ include.scholar }}" target="_blank" rel="noopener"><span class="person-link-number">03</span><span class="person-link-name">Google Scholar</span><b>↗</b></a>{% endif %}
+      {% if include.github %}<a class="person-link-tile" href="{{ include.github }}" target="_blank" rel="noopener"><span class="person-link-number">04</span><span class="person-link-name">GitHub</span><b>↗</b></a>{% endif %}
+      <a class="person-link-tile person-back-tile" href="{{ '/team/' | relative_url }}"><span class="person-link-number">↙</span><span class="person-link-name">Back to the team</span><b>←</b></a>
     </div>
   </section>
-  <footer class="person-page-footer">
-    <a href="{{ '/team/' | relative_url }}">← Back to the team</a>
-    <span>Healing Societies · Stockholm University</span>
-  </footer>
+  <footer class="person-graphic-footer"><span>HEALING SOCIETIES <i></i> STOCKHOLM UNIVERSITY</span><span>PEOPLE / {{ include.name | upcase }}</span></footer>
 </main>
