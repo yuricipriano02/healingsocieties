@@ -1039,8 +1039,8 @@ td, th { border-color: var(--border-color) !important; }
 }
 
 
-/* Give the Student of the Day banner more breathing room below the team sections. */
-.student-spotlight-card { margin-top: 4rem !important; }
+/* Give the Student of the Day banner clear separation from the sections above. */
+.student-spotlight-card { margin-top: 6rem !important; }
 @media (max-width: 560px) {
-  .student-spotlight-card { margin-top: 3rem !important; }
+  .student-spotlight-card { margin-top: 4.5rem !important; }
 }
