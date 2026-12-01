@@ -1,19 +1,59 @@
-<article class="person-profile section-card">
-  <div class="person-profile-header">
-    {% if include.photo %}<img class="person-profile-photo" src="{{ include.photo | prepend: '/images/' | relative_url }}" alt="{{ include.name }}">{% endif %}
-    <div>
-      <p class="person-profile-kicker">Healing Societies</p>
+<main class="person-page">
+  <section class="person-hero">
+    <div class="person-hero-copy">
+      <p class="person-eyebrow"><span></span> Healing Societies · People</p>
+      <p class="person-overline">Meet the researcher</p>
       <h1>{{ include.name }}</h1>
-      <p class="person-profile-role">{{ include.role }}</p>
-      <p>{{ site.institution }}</p>
+      <p class="person-role">{{ include.role }}</p>
+      <p class="person-affiliation">{{ site.institution }}</p>
+      <div class="person-hero-rule"><span></span></div>
+      <p class="person-intro">Exploring the questions, relationships and ideas that help us understand how societies heal and change.</p>
     </div>
-  </div>
-  {% if include.bio %}<div class="person-profile-bio">{{ include.bio | markdownify }}</div>{% endif %}
-  <div class="person-profile-links">
-    {% if include.email %}<a href="mailto:{{ include.email }}">Email</a>{% endif %}
-    {% if include.website %}<a href="{{ include.website }}" target="_blank" rel="noopener">Institutional profile ↗</a>{% endif %}
-    {% if include.scholar %}<a href="{{ include.scholar }}" target="_blank" rel="noopener">Google Scholar ↗</a>{% endif %}
-    {% if include.github %}<a href="{{ include.github }}" target="_blank" rel="noopener">GitHub ↗</a>{% endif %}
-  </div>
-  <p><a href="{{ '/team/' | relative_url }}">← Back to the team</a></p>
-</article>
+    <div class="person-hero-visual">
+      <div class="person-orbit person-orbit-one"></div>
+      <div class="person-orbit person-orbit-two"></div>
+      <div class="person-orbit person-orbit-three"></div>
+      <span class="person-orbit-dot"></span>
+      {% if include.photo %}<img class="person-portrait" src="{{ include.photo | prepend: '/images/' | relative_url }}" alt="{{ include.name }}">{% else %}<div class="person-portrait person-portrait-placeholder">{{ include.name | slice: 0 }}</div>{% endif %}
+      <span class="person-visual-caption">People behind the research</span>
+    </div>
+    <div class="person-hero-index"><span>HS</span><span>01 / PEOPLE</span></div>
+  </section>
+
+  <section class="person-content">
+    <div class="person-content-heading">
+      <p class="person-section-label">01 — Profile</p>
+      <h2>Research is a <em>human</em> endeavour.</h2>
+    </div>
+    <div class="person-content-body">
+      {% if include.bio %}
+        <div class="person-bio">{{ include.bio | markdownify }}</div>
+      {% else %}
+        <p class="person-bio-lead">Part of the Healing Societies research group at Stockholm University.</p>
+        <p class="person-bio-note">This profile is a space to learn more about {{ include.name }}’s work, interests and contributions to the group. More about this researcher will be added here.</p>
+      {% endif %}
+      <div class="person-detail-list">
+        <div><span>Role</span><strong>{{ include.role }}</strong></div>
+        <div><span>Institution</span><strong>{{ site.institution }}</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="person-connect">
+    <div>
+      <p class="person-section-label">02 — Connect</p>
+      <h2>Continue the <em>conversation.</em></h2>
+      <p>Find publications, learn more about the work, or get in touch.</p>
+    </div>
+    <div class="person-connect-links">
+      {% if include.email %}<a href="mailto:{{ include.email }}"><span>Email</span><b>↗</b></a>{% endif %}
+      {% if include.website %}<a href="{{ include.website }}" target="_blank" rel="noopener"><span>Institutional profile</span><b>↗</b></a>{% endif %}
+      {% if include.scholar %}<a href="{{ include.scholar }}" target="_blank" rel="noopener"><span>Google Scholar</span><b>↗</b></a>{% endif %}
+      {% if include.github %}<a href="{{ include.github }}" target="_blank" rel="noopener"><span>GitHub</span><b>↗</b></a>{% endif %}
+    </div>
+  </section>
+  <footer class="person-page-footer">
+    <a href="{{ '/team/' | relative_url }}">← Back to the team</a>
+    <span>Healing Societies · Stockholm University</span>
+  </footer>
+</main>
