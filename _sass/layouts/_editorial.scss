@@ -1383,3 +1383,27 @@ td, th { border-color: var(--border-color) !important; }
 @media(prefers-reduced-motion:reduce) {
   .allnews-card,.allnews-card-image img,.allnews-card-readmore span { transition: none !important; }
 }
+
+
+/* More compact news cards on the archive page. */
+.allnews-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.85rem, 1.6vw, 1.25rem);
+}
+.allnews-card-content {
+  min-height: 155px;
+  padding: 1rem 1.1rem 1.15rem;
+}
+.allnews-card-content h2 {
+  margin: .6rem 0 .9rem;
+  font-size: clamp(1.02rem, 1.35vw, 1.25rem);
+}
+.allnews-card-date { font-size: .62rem; }
+.allnews-card-readmore { font-size: .68rem; }
+@media(max-width:900px) {
+  .allnews-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media(max-width:700px) {
+  .allnews-grid { grid-template-columns: 1fr; }
+  .allnews-card-content { min-height: 0; }
+}
