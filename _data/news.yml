@@ -1,11 +1,16 @@
 # See README.md (Data Files) for the fields used in this file.
 # News items shown on the home page sidebar.
 # The 3 most recent are shown; all appear on /allnews.
-# Each entry needs: date, headline
+# Each entry needs: date, headline, url, image, image_alt
 
 - date: 29 June, 2026
-  headline: '<a href="https://www.su.se/enheter/psykologiska-institutionen/nyheter/nyhetsartiklar/2026-06-26-us-not-them---sabina-cehajic-clancys-forskning-lyfts-fram-i-nature-editorial">‘Us’ not ‘them’ – Sabina Čehajić-Clancy’s research highlighted in Nature Editorial</a>'
+  headline: "‘Us’ not ‘them’ – Sabina Čehajić-Clancy’s research highlighted in Nature Editorial"
+  url: "https://www.su.se/enheter/psykologiska-institutionen/nyheter/nyhetsartiklar/2026-06-26-us-not-them---sabina-cehajic-clancys-forskning-lyfts-fram-i-nature-editorial"
+  image: "https://www.su.se/images/18.5e74cf3a19ed465ddcd10cb/1782483980128/SCC%20FBA.jpg.png"
+  image_alt: "Sabina Čehajić-Clancy speaking at a podium"
 
 - date: 27 May, 2026
-  headline: '<a href="https://www.su.se/english/divisions/department-of-psychology/calendar/events/2026-05-11-half-time-seminar-with-zaur-afandiyev">Half-time seminar, with Zaur Afandiyev</a>'
-
+  headline: "Half-time seminar, with Zaur Afandiyev"
+  url: "https://www.su.se/english/divisions/department-of-psychology/calendar/events/2026-05-11-half-time-seminar-with-zaur-afandiyev"
+  image: "https://www.su.se/images/18.441dba619ddcd7728c1a05/1778511755873/Zaur.png"
+  image_alt: "Zaur Afandiyev"
