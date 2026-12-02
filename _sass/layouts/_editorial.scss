@@ -1296,3 +1296,9 @@ td, th { border-color: var(--border-color) !important; }
     font-size:5.5rem;
   }
 }
+
+
+/* Square-corner portrait only on the professor's personal profile page. */
+.person-graphic-square-portrait .person-graphic-art > img.person-graphic-portrait {
+  border-radius: 0;
+}
