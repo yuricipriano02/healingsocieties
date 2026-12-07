@@ -72,21 +72,94 @@ permalink: /team/
 {% assign featured_index = day_of_year | modulo: student_members.size %}
 {% for student in student_members %}
   {% if forloop.index0 == featured_index %}
-<section class="student-spotlight-card" aria-label="Student of the day">
+<section class="student-spotlight-card" aria-label="Student of the day" data-student-spotlight>
   <div class="spotlight-card-top">
     <span class="spotlight-kicker">★ Student of the day</span>
-    <span class="spotlight-date">{{ site.time | date: "%A, %-d %B" }}</span>
+    <span class="spotlight-date" data-spotlight-date>{{ site.time | date: "%A, %-d %B" }}</span>
   </div>
   <div class="spotlight-card-main">
-    {% if student.photo %}<img class="spotlight-winner-photo" src="{{ student.photo | prepend: '/images/' | relative_url }}" alt="{{ student.name }}" loading="lazy">{% endif %}
+    {% if student.photo %}<img class="spotlight-winner-photo" data-spotlight-photo src="{{ student.photo | prepend: '/images/' | relative_url }}" alt="{{ student.name }}" loading="lazy">{% endif %}
     <div class="spotlight-winner-copy">
       <span class="spotlight-winner-label">Today's featured student</span>
-      <h2><a href="{{ '/team/' | append: student.slug | append: '/' | relative_url }}">{{ student.name }}</a></h2>
-      <p>{{ student.info }}</p>
+      <h2><a data-spotlight-link href="{{ '/team/' | append: student.slug | append: '/' | relative_url }}">{{ student.name }}</a></h2>
+      <p data-spotlight-info>{{ student.info }}</p>
     </div>
   </div>
   <p class="spotlight-card-footnote">Celebrating the people behind our research.</p>
 </section>
   {% endif %}
 {% endfor %}
+<div data-student-spotlight-candidates hidden>
+  {% for student in student_members %}
+  <div class="student-spotlight-candidate"
+       data-name="{{ student.name | escape }}"
+       data-info="{{ student.info | escape }}"
+       data-profile-url="{{ '/team/' | append: student.slug | append: '/' | relative_url }}"
+       data-photo="{% if student.photo %}{{ student.photo | prepend: '/images/' | relative_url }}{% endif %}"></div>
+  {% endfor %}
+</div>
+<script>
+(function () {
+  var card = document.querySelector('[data-student-spotlight]');
+  var candidatesContainer = document.querySelector('[data-student-spotlight-candidates]');
+  if (!card || !candidatesContainer) return;
+
+  var candidates = Array.prototype.slice.call(
+    candidatesContainer.querySelectorAll('.student-spotlight-candidate')
+  );
+  if (!candidates.length) return;
+
+  // Use Stockholm's calendar date so the feature changes at local midnight.
+  var timeZone = 'Europe/Stockholm';
+  var parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: timeZone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).formatToParts(new Date());
+
+  var dateParts = {};
+  parts.forEach(function (part) {
+    dateParts[part.type] = part.value;
+  });
+
+  var year = Number(dateParts.year);
+  var month = Number(dateParts.month);
+  var day = Number(dateParts.day);
+  var dayNumber = Math.floor(Date.UTC(year, month - 1, day) / 86400000);
+  var featuredIndex = ((dayNumber % candidates.length) + candidates.length) % candidates.length;
+  var featured = candidates[featuredIndex];
+
+  var name = featured.getAttribute('data-name') || '';
+  var photoUrl = featured.getAttribute('data-photo') || '';
+  var photo = card.querySelector('[data-spotlight-photo]');
+  var link = card.querySelector('[data-spotlight-link]');
+  var info = card.querySelector('[data-spotlight-info]');
+  var date = card.querySelector('[data-spotlight-date]');
+
+  if (link) {
+    link.textContent = name;
+    link.href = featured.getAttribute('data-profile-url') || '#';
+  }
+  if (info) info.textContent = featured.getAttribute('data-info') || '';
+  if (photo) {
+    if (photoUrl) {
+      photo.src = photoUrl;
+      photo.alt = name;
+      photo.hidden = false;
+    } else {
+      photo.hidden = true;
+      photo.removeAttribute('src');
+    }
+  }
+  if (date) {
+    date.textContent = new Intl.DateTimeFormat('en-GB', {
+      timeZone: timeZone,
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long'
+    }).format(new Date(Date.UTC(year, month - 1, day, 12)));
+  }
+})();
+</script>
 {% endif %}
