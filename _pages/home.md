@@ -25,7 +25,6 @@ permalink: /
 <a href="{{ '/projects' | relative_url }}" class="chip">Social Psychology</a>
 <a href="{{ '/projects' | relative_url }}" class="chip">Conflict and Reconciliation</a>
 <a href="{{ '/projects' | relative_url }}" class="chip">Interventions</a>
-<a href="{{ '/projects' | relative_url }}" class="chip">Group Dynamics</a>
 <a href="{{ '/projects' | relative_url }}" class="chip">Intergroup Relations</a>
 <a href="{{ '/projects' | relative_url }}" class="chip">Social Identity</a>
 </div>
