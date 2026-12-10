@@ -1,24 +1,15 @@
 <footer class="site-footer">
-  <div class="footer-grid">
-    <div>
-      <h2 class="footer-heading">About</h2>
-      <p>
-        {{ site.title }}
-      </p>
-    </div>
-    <div>
-      <h2 class="footer-heading">Contact</h2>
-      <p>
-        <a href="mailto:{{ site.email }}">{% include icon.html name="envelope" %} {{ site.email }}</a><br>
-        {% if site.links.github and site.links.github != "" %}<a href="{{ site.links.github }}">{% include icon.html name="github" %} GitHub</a><br>{% endif %}
-      </p>
-    </div>
+  <div class="footer-grid footer-grid-updated">
     <div>
       <h2 class="footer-heading">Links</h2>
       <p>
-        {% if site.links.researchgate and site.links.researchgate != "" %}<a href="{{ site.links.researchgate }}">{% include icon.html name="researchgate" %} ResearchGate</a><br>{% endif %}
-        <a href="https://www.su.se/english/research/research-catalogue/research-groups/3/intergroup-relations-and-social-change" target="_blank" rel="noopener">Stockholm University</a>
+        {% if site.links.researchgate and site.links.researchgate != "" %}<a href="{{ site.links.researchgate }}">{% include icon.html name="researchgate" %} ResearchGate</a>{% endif %}
       </p>
+    </div>
+    <div class="footer-university">
+      <a href="https://www.su.se/english" target="_blank" rel="noopener" aria-label="Stockholm University">
+        <img src="https://www.su.se/images/18.7e64877b1926afdc099b19e/1729174936131/su_logo_print_english.svg" alt="Stockholm University" loading="lazy">
+      </a>
     </div>
   </div>
   <div class="footer-grid">
