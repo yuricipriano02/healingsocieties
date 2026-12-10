@@ -10,7 +10,6 @@ permalink: /
 <!-- Minimal animated mark: two circles gradually moving into connection. -->
 <div class="hero-animation" aria-hidden="true">
   <svg class="hero-merge-logo" viewBox="0 0 320 120" xmlns="http://www.w3.org/2000/svg">
-    <ellipse class="merge-overlap" cx="160" cy="60" rx="0" ry="38" />
     <circle class="merge-circle merge-circle-left" cx="90" cy="60" r="42" />
     <circle class="merge-circle merge-circle-right" cx="230" cy="60" r="42" />
     <ellipse class="merge-overlap merge-overlap-front" cx="160" cy="60" rx="0" ry="38" />
