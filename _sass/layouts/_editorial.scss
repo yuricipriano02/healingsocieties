@@ -1520,3 +1520,35 @@ td, th { border-color: var(--border-color) !important; }
     border-left: 0;
   }
 }
+
+
+/* Minimal team contact directory. */
+.contact-directory {
+  max-width: 860px;
+  margin: clamp(2rem, 5vw, 4rem) auto;
+  border-top: 1px solid var(--border-color);
+}
+.contact-person {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.35rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+.contact-person h2 {
+  margin: 0;
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  font-weight: 650;
+  letter-spacing: -.025em;
+}
+.contact-person a {
+  color: var(--text-secondary);
+  font-size: .92rem;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.contact-person a:hover { color: #1769d2; }
+@media(max-width:600px) {
+  .contact-person { align-items: flex-start; flex-direction: column; gap: .35rem; }
+}
