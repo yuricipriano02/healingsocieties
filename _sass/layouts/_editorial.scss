@@ -1465,7 +1465,7 @@ td, th { border-color: var(--border-color) !important; }
 /* Full-width two-part homepage introduction; the decorative side animation is removed. */
 .research-intro-split {
   width: 100vw;
-  margin: clamp(2.5rem, 5vw, 4rem) calc((min(100vw, 1240px) - 100%)/-2) clamp(2.5rem, 5vw, 4rem);
+  margin: clamp(2.5rem, 5vw, 4rem) calc((100% - 100vw)/2);
   padding: clamp(2.5rem, 5vw, 4.5rem) max(1.5rem, calc((100vw - 1100px)/2));
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1511,7 +1511,8 @@ td, th { border-color: var(--border-color) !important; }
   .research-intro-split {
     grid-template-columns: 1fr;
     gap: 2rem;
-    margin-left: calc((min(100vw, 1240px) - 100%)/-2);
+    margin-left: calc((100% - 100vw)/2);
+    margin-right: calc((100% - 100vw)/2);
     padding: 2.5rem 1.25rem;
   }
   .research-intro-split .research-intro-section + .research-intro-section {
