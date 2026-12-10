@@ -1,0 +1,20 @@
+---
+title: "Contact Us"
+layout: page
+permalink: /contact-us/
+---
+
+<div class="contact-directory" aria-label="Team contact details">
+  <section class="contact-person">
+    <h2>{{ site.card_name }}</h2>
+    <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+  </section>
+  {% for member in site.data.team_members %}
+  {% if member.email %}
+  <section class="contact-person">
+    <h2>{{ member.name }}</h2>
+    <a href="mailto:{{ member.email }}">{{ member.email }}</a>
+  </section>
+  {% endif %}
+  {% endfor %}
+</div>
