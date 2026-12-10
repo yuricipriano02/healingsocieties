@@ -16,15 +16,6 @@ permalink: /
   </svg>
 </div>
 
-<!-- Research-area chips (link to /projects) -->
-<div class="chip-container" markdown="0">
-<a href="{{ '/projects' | relative_url }}" class="chip">Social Psychology</a>
-<a href="{{ '/projects' | relative_url }}" class="chip">Conflict and Reconciliation</a>
-<a href="{{ '/projects' | relative_url }}" class="chip">Interventions</a>
-<a href="{{ '/projects' | relative_url }}" class="chip">Intergroup Relations</a>
-<a href="{{ '/projects' | relative_url }}" class="chip">Social Identity</a>
-</div>
-
 <div class="research-intro" markdown="0" aria-labelledby="research-intro-title">
   <div class="research-intro-copy">
     <p class="research-intro-eyebrow">Our research · Social change</p>
