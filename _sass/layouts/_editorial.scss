@@ -1552,3 +1552,35 @@ td, th { border-color: var(--border-color) !important; }
 @media(max-width:600px) {
   .contact-person { align-items: flex-start; flex-direction: column; gap: .35rem; }
 }
+
+
+/* Footer with a restrained Stockholm University logotype. */
+.footer-grid-updated {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 240px);
+  align-items: center;
+  gap: 2rem;
+  padding-bottom: 1.5rem;
+}
+.footer-university {
+  display: flex;
+  justify-content: flex-end;
+}
+.footer-university a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 230px;
+  padding: .8rem 1rem;
+  background: #fff;
+}
+.footer-university img {
+  display: block;
+  width: 100%;
+  max-width: 205px;
+  height: auto;
+}
+@media(max-width:600px) {
+  .footer-grid-updated { grid-template-columns: 1fr; gap: 1.25rem; }
+  .footer-university { justify-content: flex-start; }
+}
