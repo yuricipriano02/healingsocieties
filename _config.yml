@@ -52,7 +52,8 @@ nav_pages:
   - name: team
   - name: projects
   - name: publications
-  - name: policymakers
+  - name: evidence-and-policies
+    label: Evidence and Policies
   - name: allnews
     label: News
 
