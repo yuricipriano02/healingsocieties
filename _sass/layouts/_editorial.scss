@@ -1441,11 +1441,11 @@ td, th { border-color: var(--border-color) !important; }
 .merge-overlap-front { animation-delay: 0s; }
 @keyframes merge-left {
   from { transform: translateX(0); }
-  to { transform: translateX(28px); }
+  to { transform: translateX(42px); }
 }
 @keyframes merge-right {
   from { transform: translateX(0); }
-  to { transform: translateX(-28px); }
+  to { transform: translateX(-42px); }
 }
 @keyframes merge-green {
   from { rx: 0; opacity: 0; }
