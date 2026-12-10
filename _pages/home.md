@@ -5,7 +5,7 @@ permalink: /
 ---
 
 <h1 class="home-hero">{{ site.name }}</h1>
-<p class="home-hero-sub">{{ site.title }}, {{ site.institution }}</p>
+<p class="home-hero-sub">{{ site.title }}</p>
 
 <!-- Minimal animated mark: two circles gradually moving into connection. -->
 <div class="hero-animation" aria-hidden="true">
