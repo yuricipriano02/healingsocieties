@@ -1460,3 +1460,63 @@ td, th { border-color: var(--border-color) !important; }
   .merge-circle-right { transform: translateX(-28px); }
   .merge-overlap { rx: 27px; opacity: 1; }
 }
+
+
+/* Full-width two-part homepage introduction; the decorative side animation is removed. */
+.research-intro-split {
+  width: 100vw;
+  margin: clamp(2.5rem, 5vw, 4rem) calc((min(100vw, 1240px) - 100%)/-2) clamp(2.5rem, 5vw, 4rem);
+  padding: clamp(2.5rem, 5vw, 4.5rem) max(1.5rem, calc((100vw - 1100px)/2));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 6vw, 6rem);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+.research-intro-split .research-intro-section {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.research-intro-split .research-intro-section + .research-intro-section {
+  padding-left: clamp(1.5rem, 4vw, 4rem);
+  border-left: 1px solid var(--border-color);
+}
+.research-intro-split .research-intro-eyebrow {
+  margin-bottom: 1rem;
+  color: #1769d2;
+}
+.research-intro-split h2 {
+  margin: 0 0 1.15rem;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: -.045em;
+  line-height: 1.05;
+}
+.research-intro-split .research-intro-description {
+  max-width: 58ch;
+  margin: 0;
+  font-size: clamp(.98rem, 1.2vw, 1.08rem);
+  line-height: 1.85;
+}
+.research-intro-split .research-intro-primary,
+.research-intro-split .research-intro-secondary {
+  margin-top: 1.5rem;
+  margin-left: 0;
+}
+.research-intro-split .research-intro-mark { display: none !important; }
+@media(max-width:700px) {
+  .research-intro-split {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-left: calc((min(100vw, 1240px) - 100%)/-2);
+    padding: 2.5rem 1.25rem;
+  }
+  .research-intro-split .research-intro-section + .research-intro-section {
+    padding: 2rem 0 0;
+    border-top: 1px solid var(--border-color);
+    border-left: 0;
+  }
+}
