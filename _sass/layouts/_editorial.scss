@@ -2174,3 +2174,23 @@ td, th { border-color: var(--border-color) !important; }
     min-height: 0;
   }
 }
+
+
+/* Tighter crop for Liora's team-card portrait: zoom within a clipped frame. */
+.team-photo-frame-liora {
+  width: 100px;
+  height: 100px;
+  overflow: hidden;
+  flex: 0 0 100px;
+  border-radius: 2px;
+}
+.team-photo-frame-liora .team-photo-liora {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 38%;
+  transform: scale(1.18);
+  transform-origin: center 38%;
+}
