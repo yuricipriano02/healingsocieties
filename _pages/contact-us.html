@@ -5,16 +5,63 @@ permalink: /contact-us/
 ---
 
 <div class="contact-directory" aria-label="Team contact details">
-  <section class="contact-person">
-    <h2>{{ site.card_name }}</h2>
-    <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-  </section>
   {% for member in site.data.team_members %}
   {% if member.email %}
   <section class="contact-person">
     <h2>{{ member.name }}</h2>
-    <a href="mailto:{{ member.email }}">{{ member.email }}</a>
+    <button type="button" class="team-email-trigger contact-email-trigger" data-email="{{ member.email | escape }}" aria-label="Show email address for {{ member.name }}">{{ member.email }}</button>
   </section>
   {% endif %}
   {% endfor %}
 </div>
+
+<dialog class="team-email-dialog" id="team-email-dialog" aria-labelledby="team-email-dialog-title">
+  <div class="team-email-dialog-content">
+    <button type="button" class="team-email-dialog-close" data-email-close aria-label="Close">×</button>
+    <p class="research-intro-eyebrow">Get in touch</p>
+    <h2 id="team-email-dialog-title">Email address</h2>
+    <p class="team-email-address" id="team-email-address"></p>
+    <button type="button" class="research-intro-primary team-email-copy" id="team-email-copy">Copy email address</button>
+    <p class="team-email-copy-status" id="team-email-copy-status" aria-live="polite"></p>
+  </div>
+</dialog>
+<script>
+(function () {
+  var dialog = document.getElementById('team-email-dialog');
+  var address = document.getElementById('team-email-address');
+  var copyButton = document.getElementById('team-email-copy');
+  var status = document.getElementById('team-email-copy-status');
+  if (!dialog || !address || !copyButton || !status) return;
+  var currentEmail = '';
+
+  document.querySelectorAll('.team-email-trigger').forEach(function (button) {
+    button.addEventListener('click', function () {
+      currentEmail = button.getAttribute('data-email') || '';
+      address.textContent = currentEmail;
+      status.textContent = '';
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else dialog.setAttribute('open', '');
+    });
+  });
+
+  copyButton.addEventListener('click', function () {
+    if (!currentEmail) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(currentEmail).then(function () {
+        status.textContent = 'Email address copied.';
+      }).catch(function () {
+        status.textContent = 'Copy unavailable. Please select and copy the address above.';
+      });
+    } else {
+      status.textContent = 'Copy unavailable. Please select and copy the address above.';
+    }
+  });
+
+  dialog.querySelectorAll('[data-email-close]').forEach(function (button) {
+    button.addEventListener('click', function () { dialog.close(); });
+  });
+  dialog.addEventListener('click', function (event) {
+    if (event.target === dialog) dialog.close();
+  });
+})();
+</script>
