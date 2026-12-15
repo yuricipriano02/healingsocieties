@@ -2237,3 +2237,59 @@ td, th { border-color: var(--border-color) !important; }
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
+
+
+/* Final homepage centering: center the entire content block in the viewport. */
+.home-grid {
+  position: relative !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  display: block !important;
+  width: min(1120px, calc(100vw - 3rem)) !important;
+  max-width: 1120px !important;
+  margin: 0 !important;
+}
+.home-grid > .home-content {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  text-align: center !important;
+}
+.home-content > .home-hero-layout {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  left: auto !important;
+  transform: none !important;
+  align-items: center !important;
+}
+.home-content > .home-hero-layout > .home-hero {
+  width: 100% !important;
+  text-align: center !important;
+}
+.home-content > .home-hero-layout > .research-intro-split {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto clamp(2.5rem, 5vw, 4rem) !important;
+  padding-left: clamp(1.25rem, 3vw, 2.5rem) !important;
+  padding-right: clamp(1.25rem, 3vw, 2.5rem) !important;
+}
+.home-content > .home-hero-layout > .research-intro-split .research-intro-section {
+  align-items: center !important;
+  text-align: center !important;
+}
+.home-content > .home-hero-layout > .research-intro-split .research-intro-description {
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-align: center !important;
+}
+@media (max-width: 700px) {
+  .home-grid {
+    width: calc(100vw - 2rem) !important;
+  }
+  .home-content > .home-hero-layout > .research-intro-split {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
