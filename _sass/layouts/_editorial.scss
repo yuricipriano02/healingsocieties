@@ -1945,7 +1945,7 @@ td, th { border-color: var(--border-color) !important; }
 
 /* Team page spacing and email-copy dialog. */
 .site-container h2 + .team-grid {
-  margin-top: 2.5rem;
+  margin-top: 4.5rem;
 }
 .team-email-trigger {
   appearance: none;
@@ -2013,4 +2013,17 @@ td, th { border-color: var(--border-color) !important; }
 }
 @media (max-width: 600px) {
   .team-email-dialog-content { padding: 2rem 1.25rem; }
+}
+
+
+/* Remove decorative shadows from team email controls and every dialog element. */
+.team-email-trigger,
+.team-email-trigger:hover,
+.team-email-trigger:focus,
+.team-email-trigger:focus-visible,
+.team-email-dialog,
+.team-email-dialog *,
+.team-email-dialog *::before,
+.team-email-dialog *::after {
+  box-shadow: none !important;
 }
