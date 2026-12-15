@@ -5,8 +5,6 @@ permalink: /
 ---
 
 <h1 class="home-hero">{{ site.name }}</h1>
-<p class="home-hero-sub">{{ site.title }}</p>
-
 <!-- Minimal animated mark: two circles gradually moving into connection. -->
 <div class="hero-animation" aria-hidden="true">
   <svg class="hero-merge-logo" viewBox="0 0 320 120" xmlns="http://www.w3.org/2000/svg">
