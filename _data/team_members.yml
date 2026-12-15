@@ -3,6 +3,13 @@
 # Each entry needs: name, photo, info, slug
 # Optional: email, website, scholar, github
 # Photos go in images/ or images/team/
+- name: Sabina Cehajic-Clancy
+  slug: sabina-cehajic-clancy
+  photo: 1673889843475.jpg
+  info: Professor, Psychology
+  email: sabina.cehajic-clancy@psychology.su.se
+  scholar: https://scholar.google.it/citations?user=0t_a13sAAAAJ&hl=it&oi=ao
+
 - name: Zaur Afandiyev
   slug: zaur-afandiyev
   photo: zaur.jpg
