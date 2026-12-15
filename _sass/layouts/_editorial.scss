@@ -1593,3 +1593,43 @@ td, th { border-color: var(--border-color) !important; }
 @media(max-width:600px) {
   .site-footer .footer-grid-updated { grid-template-columns: 1fr; }
 }
+
+
+/* Centered homepage hero and contained research introduction. */
+.home-hero {
+  width: 100%;
+  max-width: none;
+  margin: clamp(2.5rem, 6vw, 5rem) auto 1.25rem;
+  text-align: center;
+}
+.hero-animation {
+  width: min(100%, 380px);
+  height: clamp(115px, 16vw, 150px);
+  margin: 0 auto clamp(2.5rem, 5vw, 4rem);
+  display: grid;
+  place-items: center;
+}
+.research-intro-split {
+  width: min(100% - 3rem, 1080px);
+  margin: 0 auto clamp(2.5rem, 5vw, 4rem);
+  padding: clamp(2rem, 4vw, 3.25rem) clamp(1.5rem, 4vw, 3.5rem);
+  border: 1px solid var(--border-color);
+  border-radius: 2px;
+  gap: clamp(2rem, 4vw, 4rem);
+}
+.research-intro-split .research-intro-section + .research-intro-section {
+  padding-left: clamp(1.5rem, 3vw, 3rem);
+}
+@media(max-width:700px) {
+  .home-hero { margin-top: 2rem; }
+  .hero-animation {
+    width: min(82vw, 320px);
+    height: 112px;
+    margin-bottom: 2rem;
+  }
+  .research-intro-split {
+    width: calc(100% - 2rem);
+    margin: 0 auto 2.5rem;
+    padding: 2rem 1.25rem;
+  }
+}
