@@ -1,67 +1,19 @@
-<main class="person-page person-graphic-page{% if include.compact %} person-graphic-compact{% endif %}{% if include.square_portrait %} person-graphic-square-portrait{% endif %}">
-  <section class="person-graphic-hero" aria-labelledby="person-title">
-    <div class="person-graphic-copy">
-      <p class="person-graphic-kicker"><span></span> Healing Societies <i>/</i> People</p>
-      <p class="person-graphic-index">Researcher profile <b>01 — HS</b></p>
-      <h1 id="person-title">{{ include.name }}</h1>
-      <p class="person-graphic-role">{{ include.role }}</p>
-      <p class="person-graphic-affiliation">{{ include.affiliation | default: site.institution }}</p>
-      <div class="person-graphic-rule"><span></span><i></i><span></span></div>
-      <p class="person-graphic-intro">The people behind the research. Exploring how societies heal, rebuild trust and create lasting change.</p>
-      <a class="person-graphic-cta" href="{{ '/team/' | relative_url }}">Meet the whole team <b aria-hidden="true">↗</b></a>
-    </div>
-    <div class="person-graphic-art" aria-label="Portrait of {{ include.name }}">
-      <div class="person-art-grid"></div>
-      <div class="person-art-ring ring-a"></div><div class="person-art-ring ring-b"></div><div class="person-art-ring ring-c"></div>
-      <svg class="person-art-lines" viewBox="0 0 600 560" fill="none" aria-hidden="true">
-        <path d="M-30 390C100 65 330 35 640 220"/><path d="M-30 465C155 170 410 135 650 325"/><path d="M30 560C210 300 425 265 630 445"/>
-        <ellipse cx="310" cy="285" rx="245" ry="115" transform="rotate(-32 310 285)"/>
-        <circle cx="130" cy="160" r="7"/><circle cx="495" cy="340" r="6"/><circle cx="365" cy="80" r="5"/>
-      </svg>
-      {% if include.photo %}{% assign portrait_src = include.photo %}{% unless include.photo contains '://' %}{% assign portrait_src = include.photo | prepend: '/images/' | relative_url %}{% endunless %}<img class="person-graphic-portrait" src="{{ portrait_src }}" alt="{{ include.name }}">{% else %}<div class="person-graphic-portrait person-graphic-initial">{{ include.name | slice: 0 }}</div>{% endif %}
-      <span class="person-art-stamp"><b>HS</b><i></i> PEOPLE / RESEARCH</span>
-      <span class="person-art-caption">Stockholm University</span>
-    </div>
-    <span class="person-hero-bottomline">HEALING SOCIETIES <i></i> RESEARCH · RELATIONSHIPS · RECONCILIATION</span>
-  </section>
-
-  <section class="person-graphic-facts" aria-label="Profile details">
-    <div><span>Position</span><strong>{{ include.role }}</strong></div>
-    <div><span>Affiliation</span><strong>{{ include.affiliation | default: site.institution }}</strong></div>
-    <div><span>Research group</span><strong>Healing Societies</strong></div>
-  </section>
-
-  <section class="person-graphic-profile">
-    <div class="person-profile-heading">
-      <p class="person-graphic-section-label"><i></i> 01 / Profile</p>
-      <h2>Research is a<br><em>human endeavour.</em></h2>
-      <span class="person-profile-mark">01</span>
-    </div>
-    <div class="person-profile-panel">
-      <div class="person-panel-top"><span>ABOUT THE RESEARCHER</span><span>HS — {{ include.name | slice: 0, 1 | upcase }}</span></div>
-      {% if include.bio %}
-        <div class="person-graphic-bio">{{ include.bio | markdownify }}</div>
+<main class="person-page person-compact-page">
+  <section class="person-compact-layout" aria-labelledby="person-title">
+    <div class="person-compact-photo">
+      {% if include.photo %}{% assign portrait_src = include.photo %}{% unless include.photo contains '://' %}{% assign portrait_src = include.photo | prepend: '/images/' | relative_url %}{% endunless %}
+      <img src="{{ portrait_src }}" alt="Portrait of {{ include.name }}">
       {% else %}
-        <p class="person-graphic-bio-lead">{{ include.name }} is part of the Healing Societies research group at {{ include.affiliation | default: site.institution }}.</p>
-        <p class="person-graphic-bio-note">Working within a research community focused on conflict, reconciliation and the conditions that help societies move forward.</p>
+      <div class="person-compact-initial" aria-hidden="true">{{ include.name | slice: 0 }}</div>
       {% endif %}
-      <div class="person-panel-bottom"><span>PEOPLE MAKE THE RESEARCH</span><span class="person-panel-pulse"></span></div>
     </div>
+    <article class="person-compact-about">
+      <p class="person-compact-eyebrow">ABOUT THE RESEARCHER</p>
+      <h1 id="person-title">{{ include.name }}</h1>
+      {% if include.role %}<p class="person-compact-role">{{ include.role }}</p>{% endif %}
+      {% if include.affiliation %}<p class="person-compact-affiliation">{{ include.affiliation }}</p>{% endif %}
+      <div class="person-compact-rule"></div>
+      {% if include.bio %}<div class="person-compact-bio">{{ include.bio | markdownify }}</div>{% endif %}
+    </article>
   </section>
-
-  <section class="person-graphic-connect">
-    <div class="person-connect-heading">
-      <p class="person-graphic-section-label"><i></i> 02 / Connect</p>
-      <h2>Keep the<br><em>conversation</em><br>going.</h2>
-      <p>Explore the work and connect with {{ include.name }}.</p>
-    </div>
-    <div class="person-link-grid">
-      {% if include.email %}<a class="person-link-tile" href="mailto:{{ include.email }}"><span class="person-link-number">01</span><span class="person-link-name">Email</span><b>↗</b></a>{% endif %}
-      {% if include.website %}<a class="person-link-tile" href="{{ include.website }}" target="_blank" rel="noopener"><span class="person-link-number">02</span><span class="person-link-name">{{ include.link_label | default: 'Institutional profile' }}</span><b>↗</b></a>{% endif %}
-      {% if include.scholar %}<a class="person-link-tile" href="{{ include.scholar }}" target="_blank" rel="noopener"><span class="person-link-number">03</span><span class="person-link-name">Google Scholar</span><b>↗</b></a>{% endif %}
-      {% if include.github %}<a class="person-link-tile" href="{{ include.github }}" target="_blank" rel="noopener"><span class="person-link-number">04</span><span class="person-link-name">GitHub</span><b>↗</b></a>{% endif %}
-      <a class="person-link-tile person-back-tile" href="{{ '/team/' | relative_url }}"><span class="person-link-number">↙</span><span class="person-link-name">Back to the team</span><b>←</b></a>
-    </div>
-  </section>
-  <footer class="person-graphic-footer"><span>HEALING SOCIETIES <i></i> STOCKHOLM UNIVERSITY</span><span>PEOPLE / {{ include.name | upcase }}</span></footer>
 </main>
