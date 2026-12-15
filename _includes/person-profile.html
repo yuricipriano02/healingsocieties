@@ -18,7 +18,7 @@
         <ellipse cx="310" cy="285" rx="245" ry="115" transform="rotate(-32 310 285)"/>
         <circle cx="130" cy="160" r="7"/><circle cx="495" cy="340" r="6"/><circle cx="365" cy="80" r="5"/>
       </svg>
-      {% if include.photo %}<img class="person-graphic-portrait" src="{{ include.photo | prepend: '/images/' | relative_url }}" alt="{{ include.name }}">{% else %}<div class="person-graphic-portrait person-graphic-initial">{{ include.name | slice: 0 }}</div>{% endif %}
+      {% if include.photo %}{% assign portrait_src = include.photo %}{% unless include.photo contains '://' %}{% assign portrait_src = include.photo | prepend: '/images/' | relative_url %}{% endunless %}<img class="person-graphic-portrait" src="{{ portrait_src }}" alt="{{ include.name }}">{% else %}<div class="person-graphic-portrait person-graphic-initial">{{ include.name | slice: 0 }}</div>{% endif %}
       <span class="person-art-stamp"><b>HS</b><i></i> PEOPLE / RESEARCH</span>
       <span class="person-art-caption">Stockholm University</span>
     </div>
