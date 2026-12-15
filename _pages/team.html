@@ -18,6 +18,7 @@ permalink: /team/
 <div class="team-links" style="position: relative; z-index: 2;">
 {% if member.email %}<button type="button" class="icon-link team-email-trigger" data-email="{{ member.email | escape }}" aria-label="Show email address for {{ member.name }}" title="Email">{% include icon.html name="envelope" %}</button>{% endif %}
 {% if member.scholar %}<a href="{{ member.scholar }}" target="_blank" rel="noopener" class="icon-link" title="Google Scholar" aria-label="Google Scholar">{% include icon.html name="google-scholar" %}</a>{% endif %}
+{% if member.linkedin %}<a href="{{ member.linkedin }}" target="_blank" rel="noopener" class="icon-link" title="LinkedIn" aria-label="LinkedIn">{% include icon.html name="linkedin" %}</a>{% endif %}
 {% if member.github %}<a href="{{ member.github }}" target="_blank" rel="noopener" class="icon-link" title="GitHub" aria-label="GitHub">{% include icon.html name="github" %}</a>{% endif %}
 </div>
 </div>
