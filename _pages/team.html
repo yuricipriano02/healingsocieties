@@ -16,7 +16,7 @@ permalink: /team/
 <p class="team-info">{{ member.info }}</p>
 {% if member.bio %}<p class="team-bio" style="font-size: 0.9rem; margin-top: 0.5rem;">{{ member.bio }}</p>{% endif %}
 <div class="team-links" style="position: relative; z-index: 2;">
-{% if member.email %}<a href="mailto:{{ member.email }}" class="icon-link" title="Email" aria-label="Email">{% include icon.html name="envelope" %}</a>{% endif %}
+{% if member.email %}<button type="button" class="icon-link team-email-trigger" data-email="{{ member.email | escape }}" aria-label="Show email address for {{ member.name }}" title="Email">{% include icon.html name="envelope" %}</button>{% endif %}
 {% if member.scholar %}<a href="{{ member.scholar }}" target="_blank" rel="noopener" class="icon-link" title="Google Scholar" aria-label="Google Scholar">{% include icon.html name="google-scholar" %}</a>{% endif %}
 {% if member.github %}<a href="{{ member.github }}" target="_blank" rel="noopener" class="icon-link" title="GitHub" aria-label="GitHub">{% include icon.html name="github" %}</a>{% endif %}
 </div>
@@ -38,3 +38,54 @@ permalink: /team/
 </table>
 </div>
 {% endif %}
+
+<dialog class="team-email-dialog" id="team-email-dialog" aria-labelledby="team-email-dialog-title">
+  <div class="team-email-dialog-content">
+    <button type="button" class="team-email-dialog-close" data-email-close aria-label="Close">×</button>
+    <p class="research-intro-eyebrow">Get in touch</p>
+    <h2 id="team-email-dialog-title">Email address</h2>
+    <p class="team-email-address" id="team-email-address"></p>
+    <button type="button" class="research-intro-primary team-email-copy" id="team-email-copy">Copy email address</button>
+    <p class="team-email-copy-status" id="team-email-copy-status" aria-live="polite"></p>
+  </div>
+</dialog>
+<script>
+(function () {
+  var dialog = document.getElementById('team-email-dialog');
+  var address = document.getElementById('team-email-address');
+  var copyButton = document.getElementById('team-email-copy');
+  var status = document.getElementById('team-email-copy-status');
+  if (!dialog || !address || !copyButton || !status) return;
+  var currentEmail = '';
+
+  document.querySelectorAll('.team-email-trigger').forEach(function (button) {
+    button.addEventListener('click', function () {
+      currentEmail = button.getAttribute('data-email') || '';
+      address.textContent = currentEmail;
+      status.textContent = '';
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else dialog.setAttribute('open', '');
+    });
+  });
+
+  copyButton.addEventListener('click', function () {
+    if (!currentEmail) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(currentEmail).then(function () {
+        status.textContent = 'Email address copied.';
+      }).catch(function () {
+        status.textContent = 'Copy unavailable. Please select and copy the address above.';
+      });
+    } else {
+      status.textContent = 'Copy unavailable. Please select and copy the address above.';
+    }
+  });
+
+  dialog.querySelectorAll('[data-email-close]').forEach(function (button) {
+    button.addEventListener('click', function () { dialog.close(); });
+  });
+  dialog.addEventListener('click', function (event) {
+    if (event.target === dialog) dialog.close();
+  });
+})();
+</script>
