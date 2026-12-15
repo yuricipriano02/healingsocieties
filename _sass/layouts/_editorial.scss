@@ -2027,3 +2027,18 @@ td, th { border-color: var(--border-color) !important; }
 .team-email-dialog *::after {
   box-shadow: none !important;
 }
+
+
+/* Initial-based portraits for team members without a supplied photograph. */
+.team-photo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-secondary, #f1f1f1);
+  color: var(--text-primary, #171717);
+  border: 1px solid var(--border-color, #d8d8d8);
+  font-family: inherit;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1;
+}
