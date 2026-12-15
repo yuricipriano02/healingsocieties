@@ -4,8 +4,8 @@
 
 .home-grid {
   display: grid;
-  grid-template-columns: 1fr 340px;
-  gap: var(--space-12);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
   align-items: start;
 
   @media (max-width: 768px) {
