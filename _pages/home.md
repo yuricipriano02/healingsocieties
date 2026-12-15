@@ -4,6 +4,7 @@ layout: homelay
 permalink: /
 ---
 
+<div class="home-hero-layout">
 <h1 class="home-hero">{{ site.name }}</h1>
 <!-- Minimal animated mark: two circles gradually moving into connection. -->
 <div class="hero-animation" aria-hidden="true">
@@ -27,6 +28,7 @@ permalink: /
     <p class="research-intro-description">We investigate the psychological processes and mechanisms that shape intergroup relations. Using experimental methods across social contexts, we study attitudes and emotions and develop evidence-based interventions that can promote more constructive relations and positive social change.</p>
     <a class="research-intro-primary" href="{{ '/projects' | relative_url }}">Explore our research <span aria-hidden="true">→</span></a>
   </section>
+</div>
 </div>
 
 {% capture selected %}{% bibliography --query @*[selected=true] %}{% endcapture %}
