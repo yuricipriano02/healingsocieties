@@ -1796,24 +1796,3 @@ td, th { border-color: var(--border-color) !important; }
   }
 }
 
-
-/* Fine horizontal optical correction for the homepage composition. */
-.home-content .home-hero-layout > .home-hero,
-.home-content .home-hero-layout > .hero-animation {
-  position: relative;
-  left: 18px;
-}
-.home-content .home-hero-layout > .research-intro-split {
-  padding-left: max(1.5rem, calc((100vw - 1120px) / 2 + 18px));
-  padding-right: max(1.5rem, calc((100vw - 1120px) / 2 - 18px));
-}
-@media (max-width: 700px) {
-  .home-content .home-hero-layout > .home-hero,
-  .home-content .home-hero-layout > .hero-animation {
-    left: 10px;
-  }
-  .home-content .home-hero-layout > .research-intro-split {
-    padding-left: calc(1.25rem + 10px);
-    padding-right: calc(1.25rem - 10px);
-  }
-}
