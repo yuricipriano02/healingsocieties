@@ -143,3 +143,15 @@
     color: var(--text-muted);
   }
 }
+
+
+// Hide automatic numbering on the full Publications page as well as elsewhere.
+ol.bibliography {
+  list-style: none !important;
+  padding-left: 0 !important;
+  margin-left: 0 !important;
+}
+
+ol.bibliography > li {
+  list-style: none !important;
+}
