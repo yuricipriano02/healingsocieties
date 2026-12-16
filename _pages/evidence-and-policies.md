@@ -6,9 +6,13 @@ permalink: /evidence-and-policies/
 
 # Evidence and Policies
 
+## Evidence
+
 <div class="chip-container" markdown="0">
 <a href="{{ '/assets/44666_2_supp_345048_tlvdcd.htm' | relative_url }}" class="chip">Choosing Intergroup Interventions Across Contact Ecologies</a>
 </div>
+
+## For Policymakers
 
 {% if site.posts.size > 0 %}
 <div class="section-card" markdown="0">
