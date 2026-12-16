@@ -2610,3 +2610,18 @@ td, th { border-color: var(--border-color) !important; }
 @media (prefers-reduced-motion: reduce) {
   .projects-heal-image { transition: none; }
 }
+
+
+/* Keep the Evidence chip flush with the left edge of the section heading. */
+.evidence-chip-container {
+  display: flex !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 0 2.5rem !important;
+  padding: 0 !important;
+  text-align: left !important;
+}
+.evidence-chip-container > .chip {
+  margin-left: 0 !important;
+}
