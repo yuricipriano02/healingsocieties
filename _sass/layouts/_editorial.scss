@@ -2625,3 +2625,9 @@ td, th { border-color: var(--border-color) !important; }
 .evidence-chip-container > .chip {
   margin-left: 0 !important;
 }
+
+
+/* Render the Stockholm University footer logo in white in dark mode. */
+[data-bs-theme="dark"] .site-footer .footer-university > a:first-child img {
+  filter: brightness(0) invert(1);
+}
